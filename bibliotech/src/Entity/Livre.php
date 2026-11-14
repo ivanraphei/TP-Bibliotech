@@ -145,7 +145,7 @@ class Livre
         return $this->emprunts;
     }
 
-    public function addEmprunt(Emprunt $emprunts): static
+    public function addEmprunt(Emprunt $emprunt): static
     {
         if (!$this->emprunts->contains($emprunt)) {
             $this->emprunts->add($emprunt);
@@ -166,4 +166,32 @@ class Livre
 
         return $this;
     }
+
+    // Partie 6 — La logique métier dans l'entité Livre
+
+    public function getNombreEmprunts(): int {
+        return count($this->emprunts);
+    }
+    // Boucle sur les livres empruntés et voient les emprunts toujours en cours.     
+    public function getEmpruntsEnCours(): int {
+        $total = 0;
+        foreach ($this->emprunts as $emprunt) {
+            if ($emprunt->estEnCours()) {
+                $total++;
+            }
+        }
+        return $total;
+    }
+    
+    // Soustrait les emprunts en cours du nombre d'exemplaires et max(0, ...) empêche le tout d'être négatif. 
+    public function getExemplairesDisponibles(): int {
+        return max(0, $this->exemplaires - $this->getEmpruntsEnCours());
+    }
+
+    // Retourne 'true' s'il reste un exemplaire.  
+    public function estDisponible(): bool
+    {
+        return $this->getExemplairesDisponibles() > 0;
+    }
+
 }

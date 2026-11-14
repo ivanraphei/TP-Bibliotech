@@ -68,19 +68,18 @@ class AppFixtures extends Fixture
                 $faker->dateTimeBetween('-6 months', 'now')
             );
             $emprunt->setDateEmprunt($dateEmprunt);
+            $livre = $faker->randomElement($livres);
             
-            if ($faker->boolean(70)) {
+            // rendu 7 fois sur 10, ou forcément rendu si plus aucun exemplaire disponible
+            if ($faker->boolean(70) || !$livre->estDisponible()) {
                 $emprunt->setDateRetour(
                     $dateEmprunt->modify('+' . $faker->numberBetween(7, 30) . ' days')
                 );
             }
-            
             $emprunt->setAdherent($faker->randomElement($adherents));
-            $emprunt->setLivre($faker->randomElement($livres));
-            
+            $livre->addEmprunt($emprunt);
             $manager->persist($emprunt);
         }
-        
         $manager->flush();
     }
 }

@@ -79,4 +79,9 @@ class Emprunt
 
         return $this;
     }
+    // Partie 6 — La logique métier dans l'entité Livre
+    // Création de la methode estEnCours, qui retourne 'true' si le livre n'a pas encore été rendu. 
+    public function estEnCours(): bool {
+        return $this->dateRetour === null;
+    }
 }
