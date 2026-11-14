@@ -37,7 +37,7 @@ Partie 1, Modélisation
 
 # 2. MCD
 
-![alt text](mcd.png)
+![alt text](mcd_bibliotech.png)
 
 Un adhérent effectue 0,n emprunts. Un emprunt est effectué par 1,1 adhérent. Un emprunt concerne 1,1 livre. Un livre est concerné par 0,n emprunts.
 
